@@ -1,0 +1,227 @@
+{
+  "id": "root",
+  "type": "column",
+  "title": "Moe Desk",
+  "titlebar": "none",
+  "traffic_lights": [12, 16],
+  "theme": "moe-pastel",
+  "background": "chrome",
+  "terminal_padding": [8, 14],
+  "options": {
+    "desk_size": {
+      "kind": "choice",
+      "label": "Desk height",
+      "description": "Height of the office floor strip underneath the monitor(s).",
+      "default": "cozy",
+      "choices": [
+        { "value": "cozy", "label": "Cozy" },
+        { "value": "compact", "label": "Compact" }
+      ],
+      "set": {
+        "cozy": {
+          "floor": { "size": { "px": 92 } }
+        },
+        "compact": {
+          "floor": { "size": { "px": 72 } }
+        }
+      }
+    },
+    "empty_desk_cat": {
+      "kind": "switch",
+      "label": "Cat on empty desks",
+      "description": "Let the office cat visit plain terminal desks for a nap.",
+      "default": true
+    }
+  },
+  "children": [
+    {
+      "id": "topbar",
+      "type": "block",
+      "size": { "px": 46 },
+      "window_drag": true,
+      "content": {
+        "mod": "moe-desk",
+        "props": { "role": "top" }
+      }
+    },
+    {
+      "id": "body",
+      "type": "row",
+      "divider": {
+        "width": 1,
+        "color": "selected",
+        "hover": "accent",
+        "active": "accent"
+      },
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "size": { "px": 258 },
+          "min": 52,
+          "max": 420,
+          "divider": {
+            "width": 1,
+            "color": "selected",
+            "hover": "accent",
+            "active": "accent"
+          },
+          "children": [
+            {
+              "id": "spaces",
+              "type": "block",
+              "size": { "weight": 1 },
+              "min": 110,
+              "content": {
+                "mod": "moe-desk",
+                "props": { "role": "spaces" }
+              }
+            },
+            {
+              "id": "lounge",
+              "type": "block",
+              "size": { "px": 248 },
+              "min": 130,
+              "max": 420,
+              "content": {
+                "mod": "moe-desk",
+                "props": { "role": "lounge" }
+              }
+            }
+          ]
+        },
+        {
+          "id": "workspace",
+          "type": "row",
+          "background": "chrome",
+          "divider": {
+            "width": 1,
+            "color": "selected",
+            "hover": "accent",
+            "active": "accent"
+          },
+          "children": [
+            {
+              "id": "stage",
+              "type": "column",
+              "background": "chrome",
+              "resizable": false,
+              "children": [
+                {
+                  "id": "stage-top",
+                  "type": "row",
+                  "size": { "px": 10 },
+                  "background": "chrome",
+                  "children": []
+                },
+                {
+                  "id": "main",
+                  "type": "block",
+                  "background": "chrome",
+                  "padding": [0, 16],
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "gap": 14,
+                      "radius": 11,
+                      "background": "background",
+                      "border": {
+                        "width": 5,
+                        "color": "border"
+                      },
+                      "focus": {
+                        "width": 5,
+                        "color": "ansi0"
+                      },
+                      "veil": 0.18,
+                      "lone": true,
+                      "header": {
+                        "content": {
+                          "mod": "moe-desk",
+                          "props": { "role": "chin" }
+                        },
+                        "height": 32,
+                        "position": "bottom",
+                        "reveal": "always"
+                      }
+                    }
+                  }
+                },
+                {
+                  "id": "floor",
+                  "type": "block",
+                  "size": { "px": 92 },
+                  "content": {
+                    "mod": "moe-desk",
+                    "props": { "role": "floor" }
+                  }
+                }
+              ]
+            },
+            {
+              "id": "panel",
+              "type": "column",
+              "hidden": true,
+              "size": { "px": 360 },
+              "min": 260,
+              "max": 860,
+              "background": "surface",
+              "children": [
+                {
+                  "id": "panel-body",
+                  "type": "stack",
+                  "active": "files",
+                  "children": [
+                    {
+                      "id": "files",
+                      "type": "block",
+                      "content": {
+                        "mod": "files",
+                        "props": { "bare": true }
+                      }
+                    },
+                    {
+                      "id": "changes",
+                      "type": "block",
+                      "content": {
+                        "mod": "changes",
+                        "props": { "bare": true }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "status",
+      "type": "row",
+      "size": { "px": 28 },
+      "background": "chrome",
+      "resizable": false,
+      "divider": {
+        "width": 1,
+        "color": "selected"
+      },
+      "children": [
+        {
+          "id": "status-main",
+          "type": "block",
+          "content": { "mod": "workspace-status" },
+          "size": { "weight": 1 },
+          "min": 160
+        },
+        {
+          "id": "status-quota",
+          "type": "block",
+          "content": { "mod": "quota" },
+          "size": { "weight": 3 },
+          "min": 130
+        }
+      ]
+    }
+  ]
+}
